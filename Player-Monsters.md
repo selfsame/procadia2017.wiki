@@ -1,0 +1,1 @@
+TODO: Documentation on the internal representation of the Player/Monsters, all their components, how they work in Clojure, how they map to GameObjects, how the two interact, etc.
