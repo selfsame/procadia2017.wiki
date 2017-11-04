@@ -62,3 +62,10 @@ Alternatively, each component part could have a `:fns` which is a map of functio
 * Are there limitations as to what can be attached to what? If so, the `:mount-points` may need to be a map or vector with values like `{:location [1 0 0] :mount-type :whatever ...}`
 
 * Do people want to use namespaced keys? If we want to use `spec` it is a bit easier. Personally, I dislike the additional typing namespaced keys causes, especially from other namespaces.
+
+
+# Unity/Clojure Interaction
+
+This model assumes that there is a single Clojure-primary representation of the player (or a monster). Then, Unity GameObjects would need to refer back to these. Each GameObject should know its corresponding `:id` and any events that GameObject receives should propagate them as events on the Clojure-primary representation to be handled to update the state...
+
+This may not be the way we want to do it, but instead we may want a Unity ECS GameObject-primary system, and have the Clojure representation be secondary to that. I'm not sure how that would work and would need to give it some thought.
