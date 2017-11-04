@@ -45,6 +45,6 @@ to other parts by this identifier. This could be implemented trivially with some
 }
 ```
 
-Any time the body or components are modified, another routine would calculate the summary. This could be handled with a watcher on an atom, for example. This could be a simple `reduce` across all parts if we design it well.
+Any time the body or components are modified, another routine would calculate the `:summary`. This could be handled with a watcher on an atom, for example, or an explicit call whenever the summary is needed. The summary could be implemted with a simple `reduce` across all parts if we design it well.
 
 Multimethods will help determine exactly how each component works. The dispatch function could work on `:type`.
