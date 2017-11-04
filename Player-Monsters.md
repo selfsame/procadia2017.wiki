@@ -1,1 +1,46 @@
 TODO: Documentation on the internal representation of the Player/Monsters, all their components, how they work in Clojure, how they map to GameObjects, how the two interact, etc.
+
+(This is @LispEngineer's understanding so far-  subject to editing.)
+
+# Introduction
+
+A monster consists of a a base "body" plus a number of attachments. For example, one could make an Octopus out of a body with a head and 8 "tentacle" parts. The capabilities of the monster as a whole are an aggregate of all its components.
+
+The player is identical a monster in all respects, but has additional information about them not represented in this Player/Monster data structure (e.g., meta-dataish stuff like score, level, etc.?).
+
+## Identifiers
+
+All parts have a unique numeric identifier assigned to them, which does not change, such that we can refer
+to other parts by this identifier. This could be implemented trivially with something like `(swap! counter-atom inc)`. We could have functions like `(add-id m)` that adds the ID and returns the map with the ID, if one isn't already present.
+
+# Representation (Proposed)
+
+```clojure
+{ 
+  :id 17387472
+  :type :body
+  :hp-max 22
+  :hp 17
+  :shape3d "..." ; what will represent this in the 3D world
+  :scale [1.0 1.0 1.0]
+  :mount-points [[1 0 0] [-1 0 0] [0 1 0] [0 -1 0]] ; Where things can be attached? Do we need normals here?
+  :parts
+  { [1 0 0] ; key is the mount point, value is the item mounted there
+    { :id 71874
+      :type :arm
+      :shape3d "..."
+      :scale [0.9 0.9 0.9]
+      :hp-max 27
+      :hp 19
+      :damage 7
+      ;; ...
+    }
+  }
+  :summary ; Calculated summary statistics of the body plus all parts combined
+  {
+    :hp-max 71
+    :hp 44
+    ;; ...
+  }
+}
+```
