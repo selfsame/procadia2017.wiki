@@ -50,6 +50,7 @@ Components can contain other components, ad infinitum, so the `:mount-points` an
 Any time the body or components are modified, another routine would calculate the `:summary`. This could be handled with a watcher on an atom, for example, or an explicit call whenever the summary is needed. The summary could be implemted with a simple `reduce` across all parts if we design it well.
 
 Multimethods will help determine exactly how each component works. The dispatch function could work on `:type`.
+Alternatively, each component part could have a `:fns` which is a map of functions that relate to that part, e.g., `:fns {:update (fn [arg] ...)}`. This would allow the functions provided to close over interesting state at the time that part was created. (Yay closures in Clojure!)
 
 ## Questions
 
