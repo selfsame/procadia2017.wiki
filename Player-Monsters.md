@@ -53,10 +53,10 @@ Multimethods will help determine exactly how each component works. The dispatch 
 
 ## Questions
 
-I don't know much about Unity3D so...
 
-* Can mount-points be simple numeric/string references to a Unity 3D object's location somehow, instead of an actual relative 3D coordinate to whatever the 0,0,0 of the object is?
-* What data structure should reference the Unity object in `:shape3d`? I used a string as that is easy to instantiate from a Prefab.
+* I have limited experience with Unity3D so... 
+  * Can mount-points be simple numeric/string references to a Unity 3D object's location somehow, instead of an actual relative 3D coordinate to whatever the 0,0,0 of the object is?
+  * What data structure should reference the Unity object in `:shape3d`? I used a string as that is easy to instantiate from a Prefab.
 * Obviously, all the possible types, semantics, etc., need to be created.
 * Are there limitations as to what can be attached to what? If so, the `:mount-points` may need to be a map or vector with values like `{:location [1 0 0] :mount-type :whatever ...}`
 
