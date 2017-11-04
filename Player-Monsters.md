@@ -45,6 +45,19 @@ to other parts by this identifier. This could be implemented trivially with some
 }
 ```
 
+Components can contain other components, ad infinitum, so the `:mount-points` and `:parts` map could be nested several levels deep.
+
 Any time the body or components are modified, another routine would calculate the `:summary`. This could be handled with a watcher on an atom, for example, or an explicit call whenever the summary is needed. The summary could be implemted with a simple `reduce` across all parts if we design it well.
 
 Multimethods will help determine exactly how each component works. The dispatch function could work on `:type`.
+
+## Questions
+
+I don't know much about Unity3D so...
+
+* Can mount-points be simple numeric/string references to a Unity 3D object's location somehow, instead of an actual relative 3D coordinate to whatever the 0,0,0 of the object is?
+* What data structure should reference the Unity object in `:shape3d`? I used a string as that is easy to instantiate from a Prefab.
+* Obviously, all the possible types, semantics, etc., need to be created.
+* Are there limitations as to what can be attached to what? If so, the `:mount-points` may need to be a map or vector with values like `{:location [1 0 0] :mount-type :whatever ...}`
+
+* Do people want to use namespaced keys? If we want to use `spec` it is a bit easier. Personally, I dislike the additional typing namespaced keys causes, especially from other namespaces.
