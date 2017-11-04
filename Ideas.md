@@ -22,7 +22,7 @@ Killing a monster turns you into that monster.
   * uses [WFC](https://selfsame.itch.io/unitywfc) with a range of level styles
   * contains `spawn points` which are used to place the player, monsters, exits, etc.
 
-* Monster/Player system
+* [Monster/Player](Player-Monsters) system
   * uses a set of parts to construct an entity, that can be controlled by player input or the `head` component
   * library for describing part components (possibly just a data map for each part?)
 
