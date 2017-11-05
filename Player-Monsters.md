@@ -69,3 +69,43 @@ Alternatively, each component part could have a `:fns` which is a map of functio
 This model assumes that there is a single Clojure-primary representation of the player (or a monster). Then, Unity GameObjects would need to refer back to these. Each GameObject should know its corresponding `:id` and any events that GameObject receives should propagate them as events on the Clojure-primary representation to be handled to update the state...
 
 This may not be the way we want to do it, but instead we may want a Unity ECS GameObject-primary system, and have the Clojure representation be secondary to that. I'm not sure how that would work and would need to give it some thought.
+
+# Design Iteration
+I think the Unity SceneGraph can shoulder more of the burden here. A few things:
+
+* Ideally, we'd avoid hard coding mount position vectors in code. We can use the Unity editor to make the spatial aspect a little nicer
+* Other things like scale could also be done in the Unity editor
+* A feature I've been thinking of is *weighted* mountpoints, i.e. mountpoints that have different odds of being applied
+
+
+Here's what I was thinking
+
+```clj
+(part
+  {:prefab "..."            ;; the name of the prefab to fetch from Resources
+   :type :arm               ;; the type part this is, gets registered in a central atom  
+   :mount-points            ;; map of mount-point name keywords to maps of type keywords
+   {:left-arm {:arm  10     ;;   to weights. mount-point names are searched for in the
+               :hand 05     ;;   prefab and act as parents of the new part, determining 
+               :head 01}    ;;   its position, rotation, and scale
+    :right-arm {:arm  10    
+                :hand 05    
+                :head 01}}  
+   :hooks                   ;; these are game-specific hooks
+   {:aim (fn [root self aim-vec] ...)
+    :move (fn [root self move-vec] ...)
+    :damage (fn [root self damage-amount] ...)
+    :fire (fn [root self] ...)}
+   :state                   ;; arbitrary state the part might need
+   { ... }})
+```
+
+Each part would need a prefab that contains any meshes it needs, colliders, and empty gameobjects as *mount points*. The prefab is fetched from Resources based on the name provided by `:prefab`.
+
+A central registry maintains a map of part types to part data, and each part declares its type in `:type`.
+
+The `:mount-points` keys all map to empty gameobject names in the prefab that will act as mount points. The weights in the map control how often things spawn. In the above example, there's a (/ 10 (+ 10 5 1)) = (/ 10 16) = 0.625 chance of getting a random `:arm` part attached to either the `:left-arm` or `:right-arm` mount points. Selection within a part type is normally distributed I guess? Though we could do things to ensure no repeats, etc.
+
+I think it can be powerful to declare the hooks of the parts in terms of the game's events, not Unity's lifecycle events. Each hook would need to pass in a reference to the root object, the part's gameobject, and sometimes other event-specific data. I *think* we can use a combination of closures and `partial` to build an array of `IFn`s that the root gameobject can just loop through to trigger events.
+
+Each part can declare its own state, accessed via a uniform key like `:procjam/part`. We could expose a function that did `(state go :procjam/part)` automatically to avoid rewriting it.
