@@ -71,6 +71,8 @@ This model assumes that there is a single Clojure-primary representation of the 
 This may not be the way we want to do it, but instead we may want a Unity ECS GameObject-primary system, and have the Clojure representation be secondary to that. I'm not sure how that would work and would need to give it some thought.
 
 # Design Iteration
+(@nasser building on @LispEngineer's work)
+
 I think the Unity SceneGraph can shoulder more of the burden here. A few things:
 
 * Ideally, we'd avoid hard coding mount position vectors in code. We can use the Unity editor to make the spatial aspect a little nicer
